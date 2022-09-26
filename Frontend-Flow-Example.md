@@ -6,6 +6,7 @@ src/
     alert/
       alert.ts              # API Calls for Alert (perfect reflection of the Backend API)
       types.ts              # API Types for Alert (perfect reflection of the Backend API types)
+    index.ts                # API Calls Index for all APIs (useful to namespace API calls from Redux Slices)
   domain/
     shared_slices/
       alert/
@@ -28,4 +29,120 @@ src/
   utils/
     ...                     # Shared Utilities
   types.ts                  # Shared Types
+```
+
+## Code Example
+
+### `src/api/alert/alert.ts`
+
+```ts
+/**
+ * Get one pending alert
+ *
+ * @throws {@link ApiError}
+ */
+export async function getPendingAlert(): Promise<PendingAlert> {
+  try {
+    return await ky.get(`/bff/v1/alerts/${id}`).json<PendingAlert[]>()
+  } catch (err) {
+    throw new ApiError(GET_PENDING_ALERT_ERROR, err)
+  }
+}
+
+/**
+ * Get a list of pending alerts
+ *
+ * @throws {@link ApiError}
+ */
+export async function getPendingAlertList(): Promise<PendingAlert[]> {
+  try {
+    return await ky.get('/bff/v1/alerts').json<PendingAlert[]>()
+  } catch (err) {
+    throw new ApiError(GET_PENDING_ALERT_LIST_ERROR, err)
+  }
+}
+
+/**
+ * Create one pending alert
+ *
+ * @throws {@link ApiError}
+ */
+export async function createPendingAlertAsSilencedAlert(data: Partial<PendingAlert>): Promise<void> {
+  try {
+    await ky.post(`/bff/v1/alerts/silenced`, {
+      json: data
+    })
+    }).json<SilencedAlert[]>()
+  } catch (err) {
+    throw new ApiError(UDPATE_PENDING_ALERT_ERROR, err)
+  }
+}
+
+/**
+ * Update one pending alert
+ *
+ * @throws {@link ApiError}
+ */
+export async function updatePendingAlertAsSilencedAlert(id: string, data: Partial<PendingAlert>): Promise<void> {
+  try {
+    await ky.put(`/bff/v1/alerts/silenced/${id}`, {
+      json: data
+    })
+    }).json<SilencedAlert[]>()
+  } catch (err) {
+    throw new ApiError(UDPATE_PENDING_ALERT_ERROR, err)
+  }
+}
+
+/**
+ * Update one pending alert to a silenced one
+ *
+ * @throws {@link ApiError}
+ */
+export async function updatePendingAlertAsSilencedAlert(id: string): Promise<void> {
+  try {
+    return await ky.get('/bff/v1/alerts/silenced').json<SilencedAlert[]>()
+  } catch (err) {
+    throw new ApiError(UDPATE_PENDING_ALERT_AS_SILENCED_ALERT_ERROR, err)
+  }
+}
+
+/**
+ * Get one silenced alert
+ *
+ * @throws {@link ApiError}
+ */
+export async function getSilencedAlert(): Promise<SilencedAlert> {
+  try {
+    return await ky.get(`/bff/v1/alerts/silenced/${id}`).json<SilencedAlert[]>()
+  } catch (err) {
+    throw new ApiError(GET_SILENCED_ALERT_ERROR, err)
+  }
+}
+
+/**
+ * Get a list of silenced alerts
+ *
+ * @throws {@link ApiError}
+ */
+export async function getSilencedAlertList(): Promise<SilencedAlert[]> {
+  try {
+    return await ky.get('/bff/v1/alerts/silenced').json<SilencedAlert[]>()
+  } catch (err) {
+    throw new ApiError(GET_SILENCED_ALERT_LIST_ERROR, err)
+  }
+}
+
+/**
+ * Delete one silenced alert
+ *
+ * @throws {@link ApiError}
+ */
+export async function deleteSilencedAlert(id: string): Promise<void> {
+  try {
+    await ky.delete(`/bff/v1/alerts/silenced/${id}`)
+  } catch (err) {
+    throw new ApiError(DELETE_SILENCED_ALERT_ERROR, err)
+  }
+}
 ```
