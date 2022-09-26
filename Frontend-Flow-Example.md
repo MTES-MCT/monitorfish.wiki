@@ -33,6 +33,8 @@ src/
 
 ## Code Example
 
+The goal of this code example is to cover all kind of tricky cases we can meet in Monitorfish/env.
+
 ### `src/api/alert/alert.ts`
 
 ```ts
@@ -145,4 +147,76 @@ export async function deleteSilencedAlert(id: string): Promise<void> {
     throw new ApiError(DELETE_SILENCED_ALERT_ERROR, err)
   }
 }
+```
+
+### `src/api/alert/types.ts`
+
+```ts
+export type PendingAlert {
+  ...
+}
+
+export type SilencedAlert {
+  ...
+}
+```
+
+### `src/api/index.ts`
+
+```ts
+import * as alert from './alert'
+
+export {
+  alert
+}
+```
+
+### `src/shared_slices/alert/index.ts`
+
+```ts
+const INITIAL_STATE: AlertState = {
+  pendingAlerts: []
+  draftedPendingAlert: undefined
+  editedPendingAlert: undefined
+  checkedPendingAlertIds: []
+  checkedSilencedAlertIds: []
+  focusedPendingAlertId: undefined
+  focusedSilencedAlertId: undefined
+  isFocusedPendingAlertVesselSelected: boolean
+  silencedAlerts: []
+}
+```
+
+### `src/shared_slices/alert/type.ts`
+
+```ts
+export type AlertState = {
+  pendingAlerts: PendingAlert[]
+  draftedPendingAlert: Partial<PendingAlert> | undefined // Could represent a new pending alert partial data
+  editedPendingAlert: Partial<PendingAlert> | undefined // Could represent an edited pending alert new partial data
+  checkedPendingAlertIds: string[]
+  checkedSilencedAlertIds: string[]
+  focusedPendingAlertId: string | undefined
+  focusedSilencedAlertId: string | undefined
+  isFocusedPendingAlertVesselSelected: boolean
+  silencedAlerts: SilencedAlert[]
+}
+```
+
+### `src/use_cases/alert/index.ts`
+
+```ts
+...
+```
+
+### `src/use_cases/alert/utils.ts`
+
+```ts
+...
+```
+
+### `src/use_cases/alert/index.ts`
+
+```ts
+...
 ```
