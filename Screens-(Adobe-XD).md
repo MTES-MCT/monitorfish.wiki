@@ -10,5 +10,5 @@
 ## MonitorEnv
 - Missions and controls : https://xd.adobe.com/view/973ae2b4-ecd1-419f-b092-8545e0d8ce57-c269/ 
 
-## Monitor Library
-- https://xd.adobe.com/view/b6d4c472-3fbe-4dec-9f14-38fe03872a3e-e387/
+## Monitor
+- Components library : https://xd.adobe.com/view/b6d4c472-3fbe-4dec-9f14-38fe03872a3e-e387/
