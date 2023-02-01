@@ -8,5 +8,4 @@
 - Backoffice (for regulatory areas) : https://xd.adobe.com/view/b1ea0a09-9296-419d-84cb-f72afc2931eb-e4b9/
 
 ## MonitorEnv
-- Missions and controls : https://xd.adobe.com/view/973ae2b4-ecd1-419f-b092-8545e0d8ce57-c269/
-- Units and ressources : 
+- Missions and controls : https://xd.adobe.com/view/973ae2b4-ecd1-419f-b092-8545e0d8ce57-c269/ 
