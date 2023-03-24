@@ -1,3 +1,5 @@
+/!\ This page documenting our PRs process is in french.
+
 ## PRs et non-régression
 
 On découpe au maximum les PRs, pour faciliter la revue de code par les pairs. Ce n'est pas grave d'avoir plusieurs tickets dans une seul PR si le nombre de lignes modifiées n'est pas trop important.
