@@ -1,4 +1,4 @@
-/!\ This page documenting our PRs process is in french.
+> /!\ This page documenting our PRs process is in french.
 
 ## PRs et non-régression
 
