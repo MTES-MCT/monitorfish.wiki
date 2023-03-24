@@ -1,4 +1,4 @@
-Choix techniques
+Nous détaillons dans ce document quelques choix techniques suite à la réunion du 23/04/2023. 
 
 - Nommage :
 > - On nomme en language métier si c’est un composant “smart”  
