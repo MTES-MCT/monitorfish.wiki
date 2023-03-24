@@ -1,6 +1,6 @@
 > /!\ This page documenting our methodology and values is in french.
 
-Nous détaillons dans ce document les valeurs, pratiques et principes de développement des projets MonitorFish et MonitorEnv. Nous nous basons sur l’[Extreme Programming](https://fr.wikipedia.org/wiki/Extreme_programming) (ou XP). Cette page est co-construite ; n'importe qui peut écrire et faire valider un amendement au reste de l'équipe.
+Nous détaillons dans ce document les valeurs, pratiques et principes de développement des projets MonitorFish et MonitorEnv. Nous nous basons sur l’[Extreme Programming](https://fr.wikipedia.org/wiki/Extreme_programming) (ou XP). Cette page est co-construite ; n'importe qui peut écrire et demander un ajout ou une modification au reste de l'équipe.
 
 ## Valeurs
 
@@ -17,11 +17,13 @@ Nous détaillons dans ce document les valeurs, pratiques et principes de dévelo
 
 ## Principes
 
-- Ne pas ajouter de fonctionnalités plus tôt que prévu.
-- N'optimiser qu'à la fin.
+Voici quelques principes que nous appliquons lorsque que nous codons :
+- Ne pas ajouter de fonctionnalités plus tôt que prévu
+- N'optimiser qu'à la fin
 - Boyscout rule :  
   On privilégie la modification et le refactoring au fur et à mesure que l'on "tombe" sur du code existant, plutôt que de créer des tâches techniques de refactoring
-
+- YAGNI: [_You Ain’t Gonna Need It_](https://fr.wikipedia.org/wiki/YAGNI)
+- KISS: _Keep It Simple, Stupid_
 
 ## Pratiques
 
