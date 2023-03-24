@@ -1,4 +1,4 @@
-Nous détaillons dans ce document quelques choix techniques suite à la réunion du 23/04/2023. 
+Nous détaillons dans ce document quelques choix techniques suite à la réunion du 23/04/2023. Ce document fait office de [Architecture decision record (ADR)](https://github.com/joelparkerhenderson/architecture-decision-record).
 
 - Nommage :
 > - On nomme en language métier si c’est un composant “smart”  
