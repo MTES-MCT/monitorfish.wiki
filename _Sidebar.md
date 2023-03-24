@@ -1,1 +1,0 @@
-- [Screens (Adobe XD)](https://github.com/MTES-MCT/monitorfish/wiki/Screens-(Adobe-XD))
