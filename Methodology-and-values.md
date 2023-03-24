@@ -5,7 +5,7 @@ Nous détaillons dans ce document les valeurs, pratiques et principes de dévelo
 ## Valeurs
 
 > - **Communication**  
->   C'est le moyen fondamental pour éviter les problèmes. Les pratiques que préconise l'XP imposent une communication intense. Les tests, la revue de code, le priorisation et la recette obligent les développeurs·ses et le reste de l'équipe à communiquer.
+>   C'est le moyen fondamental pour éviter les problèmes. Les pratiques que préconise l'XP imposent une communication intense. Les tests, la revue de code, le priorisation et la recette obligent les développeurs·ses et le reste de l'équipe à communiquer. Aussi, toute modification / breaking change d’une partie de l’application doit être revue en équipe.
 > - **Simplicité**  
 > La façon la plus simple d'arriver au résultat est la meilleure. Anticiper les extensions futures est une perte de temps. Une application simple sera plus facile à faire évoluer.
 > - **Feedback**  
