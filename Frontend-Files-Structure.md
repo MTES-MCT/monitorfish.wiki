@@ -1,7 +1,7 @@
 ## Global Structure
 
 ```txt
-├── components/                                          # Components shared between multiple features but only in this project.
+├── components/                                   # Components shared between multiple features.
 |   ├── ProjectComponent.tsx
 ├── features/
 |   ├── Menu/
@@ -9,7 +9,7 @@
 |   |   |   ├── MainWindowRightMenu/
 |   |   |   |   ├── index.tsx
 |   |   |   ├── SideWindowMenu/
-|   |   |   |   ├── index.tsx                            # Import `ProjectComponent.tsx`
+|   |   |   |   ├── index.tsx                     # Import `ProjectComponent.tsx`.
 |   └── Vessel/
 |       ├── components/
 |       |   ├── VesselButton.tsx
@@ -17,11 +17,11 @@
 |       |   |   ├── Row
 |       |   |   |   ├── constants.ts
 |       |   |   |   ├── Label.tsx
-|       |   |   |   ├── index.tsx                        # Import `ProjectComponent.tsx` & `VesselButton.tsx`
+|       |   |   |   ├── index.tsx                 # Import `ProjectComponent.tsx` & `VesselButton.tsx`.
 |       |   |   ├── index.tsx
 |       |   ├── VesselListDialog/
 |       |   |   ├── Item
 |       |   |   |   ├── constants.ts
-|       |   |   |   ├── index.tsx                        # Import `VesselButton.tsx`
+|       |   |   |   ├── index.tsx                 # Import `VesselButton.tsx`.
 |       |   |   ├── index.tsx
 ```
