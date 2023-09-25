@@ -32,7 +32,7 @@ src/
 ```
 
 
-```
+```txt
 ├── components/ # ???
 |   ├── ProjectComponent.tsx # ???
 ├── features/
