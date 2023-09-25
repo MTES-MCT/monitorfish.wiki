@@ -31,6 +31,33 @@ src/
   types.ts                  # Shared Types
 ```
 
+
+```
+├── components/ # ???
+|   ├── ProjectComponent.tsx # ???
+├── features/
+|   ├── Menu/
+|   |   ├── components/
+|   |   |   ├── MainWindowRightMenu/
+|   |   |   |   ├── index.tsx
+|   |   |   ├── SideWindowMenu/
+|   |   |   |   ├── index.tsx # importe `ProjectComponent.tsx`
+|   ├── Vessel/
+|   |   ├── components/
+|   |   |   ├── VesselButton.tsx
+|   |   |   ├── VesselAdministrationTable/
+|   |   |   |   ├── Row
+|   |   |   |   |   ├── constants.ts
+|   |   |   |   |   ├── Label.tsx
+|   |   |   |   |   ├── index.tsx # importe `ProjectComponent.tsx` & `VesselButton.tsx`
+|   |   |   |   ├── index.tsx
+|   |   |   ├── VesselListDialog/
+|   |   |   |   ├── Item
+|   |   |   |   |   ├── constants.ts
+|   |   |   |   |   ├── index.tsx # importe `VesselButton.tsx`
+|   |   |   |   ├── index.tsx
+```
+
 ## Code Example
 
 The goal of this code example is to cover all kind of tricky cases we can meet in Monitorfish/env.
