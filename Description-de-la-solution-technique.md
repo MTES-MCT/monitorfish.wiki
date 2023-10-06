@@ -21,17 +21,21 @@ Nos données internes sont stockées sur 3 bases de données PosgreSQL :
 
 ### Flux des données
 
-MonitorFish et MonitorEnv sont connectés à plusieurs Web APIs externes via des pipelines de données :
-- Légifrance : données légales et règlementaires.
-- FMC??? : positions VMS des navires.
-- ??? : positions AIS des navires.
-- ??? : journaux de pêche électroniques (départs du port (DEP), déclarations d’activité de pêche et de captures (FAR), fins de pêche (EOF), retours au port (RTP)).
-- FAO ?
+Des pipelines de données alimentent MonitorFish et MonitorEnv à partir de sources de données de l'Administration :
+- Direction Générale des Affaires Maritimes, de la Pêche et de l'Aquaculture : référentiels navires, positions VMS des navires en temps réel
+- Ministère de l'Agriculture : journaux de pêche électroniques
 
-Ces pipelines de données sont pris en charge par des workers orchestrés par deux instances Prefect, une pour chaque application. Côté MonitorEnv, l'instance Prefect gère aussi certaines données liées à MonitorFish, puisque qu'une partie de la base de données y est commune.
+En interne aux applications, les pipelines de données assurent la mise à jour de tables contenant des données pré-calculées à partir des données brutes :
+- aggrégations de données pour les besoins d'analyse statistique
+- remontées d'alertes et mise à jour d'indicateurs au sein de l'application
+- ...
+
+Ces pipelines de données sont pris en charge par des workers python orchestrés par une instance de l'outil open source Prefect qui a été déployée pour les besoins du projet.
+
+Enfin, les deux applications communiquent par API pour échanger certains objets partagés.
 
 ### Suivi des données
 
 Les statistiques, principalement destinées aux acteurs publics, sont aggrégées et consultables via une instance Metabase disponible sur le RIE. Ces statistiques sont alimentées et mises à jour automatiquement par les pipelines Prefect.
 
-Une partie de ces données est également rendue publique sur Data.gouv.fr.
+Une partie de ces données est également rendue publique sur Data.gouv.fr et via des URL publiques donnant accès à des tableaux de bord Metabase.
