@@ -26,9 +26,8 @@ Des pipelines de données alimentent MonitorFish et MonitorEnv à partir de sour
 - Ministère de l'Agriculture : journaux de pêche électroniques
 
 En interne aux applications, les pipelines de données assurent la mise à jour de tables contenant des données pré-calculées à partir des données brutes :
-- aggrégations de données pour les besoins d'analyse statistique
-- remontées d'alertes et mise à jour d'indicateurs au sein de l'application
-- ...
+- aggrégations de données pour les besoins d'analyse statistique,
+- remontées d'alertes et mise à jour d'indicateurs au sein de l'application...
 
 Ces pipelines de données sont pris en charge par des workers python orchestrés par une instance de l'outil open source Prefect qui a été déployée pour les besoins du projet.
 
