@@ -1,6 +1,7 @@
 
 
 | Name | Failures |
+| ---- | -------- |
 | Side Window > Mission Form > Air Surveillance > Should fill the form and send the expected data to the API | 2 |
 | VesselSearch > Vessel history Should be shown When having previously searched vessels | 1 |
 | Control objectives > Should add an objective | 1 |
