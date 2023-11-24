@@ -177,7 +177,7 @@ class NotifierEvent extends CustomEvent<NotifierEventDetail> {
 }
 
 export type NotifierEventDetail = {
-  isModalError: boolean
+  isDialogError: boolean
   isSideWindowError: boolean
   message: string
   type: TypeOptions
@@ -193,9 +193,9 @@ function handleErrorIfAny(
   }
 
   if (error.userMessage) {
-    const isModalError = error instanceof UsageError
+    const isDialogError = error instanceof UsageError
 
-    window.document.dispatchEvent(new NotifierEvent(error.userMessage, 'error', isModalError, isSideWindowError))
+    window.document.dispatchEvent(new NotifierEvent(error.userMessage, 'error', isDialogError, isSideWindowError))
 
     return
   }
