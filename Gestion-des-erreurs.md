@@ -86,16 +86,10 @@ class FrontendError extends Error {
 
 #### Erreur d'API
 
-##### Types
-
 ```ts
 class FrontendApiError extends FrontendError {
-  /** User-friendly message expliciting which operation failed. */
+  /** User-friendly message describing which operation failed. */
   public userMessage: string,
-}
-
-class UsageError {
-  public userMessage: string
 }
 
 interface CustomRTKResponseError {
@@ -116,6 +110,15 @@ enum ApiErrorCode {
   FOREIGN_KEY_CONSTRAINT = 'FOREIGN_KEY_CONSTRAINT',
   /** Thrown when attempting to archive an entity linked to non-archived children. */
   UNARCHIVED_CHILD = 'UNARCHIVED_CHILD'
+}
+```
+
+#### Erreur d'usage
+
+```ts
+class UsageError {
+  /** User-friendly message explaining why the operation couldn't be processed. */
+  public userMessage: string
 }
 ```
 
