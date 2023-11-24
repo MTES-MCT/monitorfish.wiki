@@ -95,6 +95,8 @@ enum class ErrorCode {
     FOREIGN_KEY_CONSTRAINT,
     /** Thrown when attempting to archive an entity linked to non-archived children. */
     UNARCHIVED_CHILD,
+
+    // TODO À compléter !
 }
 ```
 
