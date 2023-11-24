@@ -127,11 +127,13 @@ const IMPOSSIBLE_CONTROL_UNIT_RESOURCE_DELETION_ERROR_MESSAGE =
 export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
   endpoints: builder => ({
     canDeleteControlUnitResource: builder.query<boolean, number>({
-      transformErrorResponse: response => new FrontendApiError(CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response),
+      transformErrorResponse: response =>
+        new FrontendApiError(CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response),
     }),
 
     createControlUnitResource: builder.mutation<void, ControlUnit.NewControlUnitResourceData>({
-      transformErrorResponse: response => new FrontendApiError(CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+      transformErrorResponse: response =>
+        new FrontendApiError(CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
     }),
 
     deleteControlUnitResource: builder.mutation<void, number>({
@@ -145,15 +147,18 @@ export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
     }),
 
     getControlUnitResource: builder.query<ControlUnit.ControlUnitResource, number>({
-      transformErrorResponse: response => new FrontendApiError(GET_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+      transformErrorResponse: response =>
+        new FrontendApiError(GET_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
     }),
 
     getControlUnitResources: builder.query<ControlUnit.ControlUnitResource[], void>({
-      transformErrorResponse: response => new FrontendApiError(GET_CONTROL_UNIT_RESOURCES_ERROR_MESSAGE, response)
+      transformErrorResponse: response =>
+        new FrontendApiError(GET_CONTROL_UNIT_RESOURCES_ERROR_MESSAGE, response)
     }),
 
     updateControlUnitResource: builder.mutation<void, ControlUnit.ControlUnitResourceData>({
-      transformErrorResponse: response => new FrontendApiError(UPDATE_CONTROL_UNIT_CONTACT_ERROR_MESSAGE, response)
+      transformErrorResponse: response =>
+        new FrontendApiError(UPDATE_CONTROL_UNIT_CONTACT_ERROR_MESSAGE, response)
     })
   })
 })
