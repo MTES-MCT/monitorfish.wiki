@@ -19,7 +19,7 @@ Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, elle
 
 Erreurs qui ne sont pas des erreurs de code mais représentent des actions impossibles (ex: tentative de suppression d'une entité liée à une autre et protégée par une clé étrangère).
 
-## Proposition de convention
+## Proposition de conventions
 
 ### Réponse Backend
 
@@ -32,27 +32,68 @@ Erreurs qui ne sont pas des erreurs de code mais représentent des actions impos
 Pour les erreurs inattendues, gérées ou non, `type` doit être égal à `null`.  
 Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 
-#### Frontend
-
-##### Erreurs d'API
-
-
-
-## Définitions
-
-### Backend
-
-- **Erreurs génériques inattendues**:
-- **Erreur d'API**:
-
-### Frontend
-
-- **Erreurs génériques inattendues**: Erreurs inattendues provenant soit des librairies, soit déclenchées manuellement
-- **Erreur d'API**:
-
-## Sentry
+### Sentry
 
 |          | Erreurs génériques inattendues        | Erreurs d'API
 | -------- | ------------------------------------- | ----------------------------------------- |
 | Backend  | `{ side: "backend", type: "error" }`  | `{ side: "backend", type: "api_error" }`  |
 | Frontend | `{ side: "frontend", type: "error" }` | `{ side: "frontend", type: "api_error" }` |
+
+### UX & UI
+
+#### Erreur d'usage
+
+- Modal affichée à l'utilisateur expliquant pourquoi l'action est impossible.
+- Pas de log console.
+- Pas de log Sentry.
+
+#### Erreur inattendue d'API
+
+- Modal **ou** Toast affichée à l'utilisateur explicitant quelle action a échouée.
+- Log console.
+- Log Sentry.
+
+#### Erreur inattendue interne au code Frontend
+
+- ??? (=> décider de comment gérer ça).
+- Log console.
+- Log Sentry.
+
+## Implémentation
+
+### Backend
+
+### Frontend
+
+#### Erreur d'API
+
+```ts
+class FrontendApiError {
+  public userMessage: string
+  public error: CustomRTKResponseError
+}
+
+class UsageError {
+  public userMessage: string
+}
+
+interface CustomRTKResponseError {
+  path: string
+  requestData: AnyObject | undefined
+  responseData: BackendApiErrorResponse
+  status: number | 'FETCH_ERROR' | 'PARSING_ERROR' | 'TIMEOUT_ERROR' | 'CUSTOM_ERROR'
+}
+
+interface BackendApiErrorResponse {
+  type: ApiErrorCode | null
+}
+
+enum ApiErrorCode {
+  /** Thrown when attempting to attach the same child to an entity. */
+  CHILD_ALREADY_ATTACHED = 'CHILD_ALREADY_ATTACHED',
+  /** Thrown when attempting to delete an entity which has  to non-archived children. */
+  FOREIGN_KEY_CONSTRAINT = 'FOREIGN_KEY_CONSTRAINT',
+  /** Thrown when attempting to archive an entity linked to non-archived children. */
+  UNARCHIVED_CHILD = 'UNARCHIVED_CHILD'
+}
+```
