@@ -116,7 +116,7 @@ enum ApiErrorCode {
 #### Erreur d'usage
 
 ```ts
-class FrontendUsageError {
+class UsageError {
   /** User-friendly message explaining why the operation couldn't be processed. */
   public userMessage: string
 }
