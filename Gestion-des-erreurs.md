@@ -19,6 +19,25 @@ Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, elle
 
 Erreurs qui ne sont pas des erreurs de code mais représentent des actions impossibles (ex: tentative de suppression d'une entité liée à une autre et protégée par une clé étrangère).
 
+## Proposition de convention
+
+### Réponse Backend
+
+```ts
+{
+  type: ApiErrorCode | null
+}
+```
+
+Pour les erreurs inattendues, gérées ou non, `type` doit être égal à `null`.  
+Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
+
+#### Frontend
+
+##### Erreurs d'API
+
+
+
 ## Définitions
 
 ### Backend
