@@ -109,11 +109,10 @@ enum ApiErrorCode {
 #### Gestion des erreurs dans RTK
 
 > [!IMPORTANT]  
-> Toutes les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
+> **TOUTES** les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
 
 ```ts
 // Unexpected errors
-const ARCHIVE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu archiver ce moyen."
 const CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu créer ce contact."
 const CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu vérifier si ce moyen est supprimable."
 const DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu supprimé ce moyen."
