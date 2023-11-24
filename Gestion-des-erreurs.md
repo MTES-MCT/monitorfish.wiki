@@ -41,7 +41,7 @@ Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 - `FOREIGN_KEY_CONSTRAINT` : Tentative de suppression d'une entité liée à d'autres entités.
 - `UNARCHIVED_CHILD` : Tentative d'archivage d'une entité dont les enfants ne sont pas tous archivés.
 
-### Sentry
+## Sentry
 
 |          | Erreurs génériques inattendues        | Erreurs d'API
 | -------- | ------------------------------------- | ----------------------------------------- |
@@ -153,7 +153,43 @@ class UsageError {
 }
 ```
 
-### Gestion des erreurs dans RTK
+### Personnalisation des erreurs RTK
+
+```ts
+type RTKBaseQueryArgs =
+  // Query
+  | string
+  // Mutation
+  | {
+      body?: AnyObject
+      method: 'DELETE' | 'POST' | 'PUT'
+      /** URL Path (and not full URL). */
+      url: string
+    }
+
+const myApiBaseQuery = retry(fetchBaseQuery({ baseUrl }, { maxRetries })
+
+export const myApi = createApi({
+  baseQuery: async (args: RTKBaseQueryArgs, api, extraOptions) => {
+    const result = await normalizeRtkBaseQuery(myApiBaseQuery)(args, api, extraOptions)
+    if (result.error) {
+      const error: CustomRTKResponseError = {
+        path: typeof args === 'string' ? args : args.url,
+        requestData: typeof args === 'string' ? undefined : args.body,
+        responseData: result.error.data as BackendApiErrorResponse,
+        status: result.error.status
+      }
+
+      return { error }
+    }
+
+    return result
+  },
+  // ...
+})
+```
+
+### Requêtes RTK
 
 > [!IMPORTANT]  
 > **TOUTES** les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
