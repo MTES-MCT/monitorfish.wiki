@@ -73,6 +73,8 @@ Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 
 #### Erreur d'API
 
+##### Types
+
 ```ts
 class FrontendApiError {
   public userMessage: string
@@ -102,4 +104,69 @@ enum ApiErrorCode {
   /** Thrown when attempting to archive an entity linked to non-archived children. */
   UNARCHIVED_CHILD = 'UNARCHIVED_CHILD'
 }
+```
+
+#### Gestion des erreurs dans RTK
+
+> [!IMPORTANT]  
+> Toutes les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
+
+```ts
+// Unexpected errors
+const ARCHIVE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu archiver ce moyen."
+const CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu créer ce contact."
+const CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu vérifier si ce moyen est supprimable."
+const DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu supprimé ce moyen."
+const GET_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE = "Nous n'avons pas pu récupérer ce moyen."
+const GET_CONTROL_UNIT_RESOURCES_ERROR_MESSAGE = "Nous n'avons pas pu récupérer la liste des moyens."
+const UPDATE_CONTROL_UNIT_CONTACT_ERROR_MESSAGE = "Nous n'avons pas pu mettre à jour ce moyen."
+
+// Usage errors
+const IMPOSSIBLE_CONTROL_UNIT_RESOURCE_DELETION_ERROR_MESSAGE =
+  "Ce moyen est rattaché à des missions. Veuillez l'en détacher avant de le supprimer."
+
+export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
+  endpoints: builder => ({
+    archiveControlUnitResource: builder.mutation<void, number>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(ARCHIVE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+    }),
+
+    canDeleteControlUnitResource: builder.query<boolean, number>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response),
+    }),
+
+    createControlUnitResource: builder.mutation<void, ControlUnit.NewControlUnitResourceData>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+    }),
+
+    deleteControlUnitResource: builder.mutation<void, number>({
+      // ...
+      transformErrorResponse: response => {
+        if (response.responseData.type === ApiErrorCode.FOREIGN_KEY_CONSTRAINT) {
+          return new UsageError(IMPOSSIBLE_CONTROL_UNIT_RESOURCE_DELETION_ERROR_MESSAGE)
+        }
+
+        return new FrontendApiError(DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+      }
+    }),
+
+    getControlUnitResource: builder.query<ControlUnit.ControlUnitResource, number>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(GET_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
+    }),
+
+    getControlUnitResources: builder.query<ControlUnit.ControlUnitResource[], void>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(GET_CONTROL_UNIT_RESOURCES_ERROR_MESSAGE, response)
+    }),
+
+    updateControlUnitResource: builder.mutation<void, ControlUnit.ControlUnitResourceData>({
+      // ...
+      transformErrorResponse: response => new FrontendApiError(UPDATE_CONTROL_UNIT_CONTACT_ERROR_MESSAGE, response)
+    })
+  })
+})
 ```
