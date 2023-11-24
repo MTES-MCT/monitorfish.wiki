@@ -71,14 +71,39 @@ Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 
 ### Frontend
 
+#### Erreur générique
+
+```ts
+class FrontendError {
+  /** Technical error message for logs and debugging purpose. */
+  public message: string
+  /** Originally thrown error. */
+  public originalError: any
+  /** Sentry `Scope` object (tags, context, extras, etc). */
+  public scope?: Scope
+}
+```
+
 #### Erreur d'API
 
 ##### Types
 
 ```ts
-class FrontendApiError {
-  public userMessage: string
-  public error: CustomRTKResponseError
+class FrontendApiError extends FrontendError {
+  constructor(
+    /** User-friendly message expliciting which operation failed. */
+    public userMessage: string,
+    /** Frontend custom response error. */
+    originalError: CustomRTKResponseError
+  ) {
+    const scope = new Scope()
+    scope.setTags({
+      side: 'frontend',
+      type: 'api_error'
+    })
+
+    super(userMessage, originalError, scope)
+  }
 }
 
 class UsageError {
