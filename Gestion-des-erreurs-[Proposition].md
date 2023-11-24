@@ -168,12 +168,19 @@ class UsageError {
 > qui puissent être appelés de n'importe où.
 
 ```ts
-class NotificationEvent {
+class NotifierEvent extends CustomEvent<NotifierEventDetail> {
   /** Should the error be displayed as a modal or as a toast? */
   public isModalError: boolean
   /** Should the error be displayed in the side-window? */
   public isSideWindow: boolean
   public type: 'error' | 'info' | 'success' | 'warning'
+}
+
+export type NotifierEventDetail = {
+  isModalError: boolean
+  isSideWindowError: boolean
+  message: string
+  type: TypeOptions
 }
 
 // TODO La mettre dans la classe `FrontendError` en static ?
@@ -188,7 +195,7 @@ function handleErrorIfAny(
   if (error.userMessage) {
     const isModalError = error instanceof UsageError
 
-    window.document.dispatchEvent(new NotificationEvent(error.userMessage, 'error', isModalError, isSideWindowError))
+    window.document.dispatchEvent(new NotifierEvent(error.userMessage, 'error', isModalError, isSideWindowError))
 
     return
   }
