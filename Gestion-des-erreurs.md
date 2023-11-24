@@ -32,6 +32,12 @@ Erreurs qui ne sont pas des erreurs de code mais représentent des actions impos
 Pour les erreurs inattendues, gérées ou non, `type` doit être égal à `null`.  
 Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 
+`ApiErrorCode` peut être :
+
+- `CHILD_ALREADY_ATTACHED` : Tentative de ré-attachement d'un enfant à une entité qui a déjà cet enfant.
+- `FOREIGN_KEY_CONSTRAINT` : Tentative de suppression d'une entité liée à d'autres entités.
+- `UNARCHIVED_CHILD` : Tentative d'archivage d'une entité dont les enfants ne sont pas tous archivés.
+
 ### Sentry
 
 |          | Erreurs génériques inattendues        | Erreurs d'API
@@ -91,7 +97,7 @@ interface BackendApiErrorResponse {
 enum ApiErrorCode {
   /** Thrown when attempting to attach the same child to an entity. */
   CHILD_ALREADY_ATTACHED = 'CHILD_ALREADY_ATTACHED',
-  /** Thrown when attempting to delete an entity which has  to non-archived children. */
+  /** Thrown when attempting to delete an entity linked to other entities. */
   FOREIGN_KEY_CONSTRAINT = 'FOREIGN_KEY_CONSTRAINT',
   /** Thrown when attempting to archive an entity linked to non-archived children. */
   UNARCHIVED_CHILD = 'UNARCHIVED_CHILD'
