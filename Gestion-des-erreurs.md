@@ -126,10 +126,6 @@ const IMPOSSIBLE_CONTROL_UNIT_RESOURCE_DELETION_ERROR_MESSAGE =
 
 export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
   endpoints: builder => ({
-    archiveControlUnitResource: builder.mutation<void, number>({
-      transformErrorResponse: response => new FrontendApiError(ARCHIVE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
-    }),
-
     canDeleteControlUnitResource: builder.query<boolean, number>({
       transformErrorResponse: response => new FrontendApiError(CAN_DELETE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response),
     }),
