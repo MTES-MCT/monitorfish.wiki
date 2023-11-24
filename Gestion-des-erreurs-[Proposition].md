@@ -301,6 +301,3 @@ export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
   })
 })
 ```
-
-#### Gestion des erreurs RTK
-
