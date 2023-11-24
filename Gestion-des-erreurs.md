@@ -136,7 +136,7 @@ export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
         new FrontendApiError(CREATE_CONTROL_UNIT_RESOURCE_ERROR_MESSAGE, response)
     }),
 
-    // ⚠️ Deux cas ici : l'erreur d'usage attendu et gérée, ainsi que l'erreur inattendue
+    // Deux cas ici : l'erreur d'usage attendu et gérée, ainsi que l'erreur inattendue
     deleteControlUnitResource: builder.mutation<void, number>({
       transformErrorResponse: response => {
         if (response.responseData.type === ApiErrorCode.FOREIGN_KEY_CONSTRAINT) {
