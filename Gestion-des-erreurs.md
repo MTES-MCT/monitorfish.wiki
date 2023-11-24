@@ -1,27 +1,27 @@
-## Cas d'erreurs
+# Cas d'erreurs
 
-### Erreurs inattendues et non gérées
+## Erreurs inattendues et non gérées
 
 Erreur internes ou provenant d'une librairie dont on ne gère pas le cas :
 - soit parce qu'on ne l'attrape pas,
 - soit parce qu'on l'attrape mais de manière générique,
 - soit parce qu'on l'attrape de manière ciblée mais ne la transformons pas.
 
-### Erreurs inattendues et gérées
+## Erreurs inattendues et gérées
 
 Erreurs internes ou provenant d'une librairie dont on gère le cas en la transformant en une erreur typée et manipulée.
 
-### ~~Erreurs attendues et non gérées~~
+## ~~Erreurs attendues et non gérées~~
 
 Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, elles tomberont dans le cas **Erreurs inattendues et non gérées** qu'il faudra alors corriger pour qu'elles deviennent des **Erreurs attendues et gérées** .
 
-### Erreurs attendues et gérées
+## Erreurs attendues et gérées
 
 Erreurs qui ne sont pas des erreurs de code mais représentent des actions impossibles (ex: tentative de suppression d'une entité liée à une autre et protégée par une clé étrangère).
 
-## Proposition de conventions
+# Proposition de conventions
 
-### Réponse Backend
+## Réponse Backend
 
 ```ts
 {
@@ -34,6 +34,9 @@ Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 
 `ApiErrorCode` peut être :
 
+> [!NOTE]  
+> À compléter !
+
 - `CHILD_ALREADY_ATTACHED` : Tentative de ré-attachement d'un enfant à une entité qui a déjà cet enfant.
 - `FOREIGN_KEY_CONSTRAINT` : Tentative de suppression d'une entité liée à d'autres entités.
 - `UNARCHIVED_CHILD` : Tentative d'archivage d'une entité dont les enfants ne sont pas tous archivés.
@@ -45,33 +48,59 @@ Pour les erreurs attendues, `type` doit être égal à `ApiErrorCode`.
 | Backend  | `{ side: "backend", type: "error" }`  | `{ side: "backend", type: "api_error" }`  |
 | Frontend | `{ side: "frontend", type: "error" }` | `{ side: "frontend", type: "api_error" }` |
 
-### UX & UI
+## UX & UI
 
-#### Erreur d'usage
+### Erreur d'usage
 
 - Modal affichée à l'utilisateur expliquant pourquoi l'action est impossible.
 - Pas de log console.
 - Pas de log Sentry.
 
-#### Erreur inattendue d'API
+### Erreur inattendue d'API
 
 - Modal **ou** Toast affichée à l'utilisateur explicitant quelle action a échouée.
 - Log console.
 - Log Sentry.
 
-#### Erreur inattendue interne au code Frontend
+### Erreur inattendue interne au code Frontend
 
 - ??? (=> décider de comment gérer ça).
 - Log console.
 - Log Sentry.
 
-## Implémentation
+# Implémentation
 
-### Backend
+## Backend
 
-### Frontend
+```kt
+class ControllersExceptionHandler {
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(ForeignKeyConstraintException::class)
+    fun handleForeignKeyConstraintException(e: ForeignKeyConstraintException): ApiError {
+        return ApiError(ErrorCode.FOREIGN_KEY_CONSTRAINT)
+    }
 
-#### Erreur générique
+    // TODO À compléter !
+}
+
+
+class ApiError(val errorCode: ErrorCode) {
+    // TODO À compléter !
+}
+
+enum class ErrorCode {
+    /** Thrown when attempting to attach the same child to an entity. */
+    CHILD_ALREADY_ATTACHED,
+    /** Thrown when attempting to delete an entity linked to other entities. */
+    FOREIGN_KEY_CONSTRAINT,
+    /** Thrown when attempting to archive an entity linked to non-archived children. */
+    UNARCHIVED_CHILD,
+}
+```
+
+## Frontend
+
+### Erreur générique
 
 ```ts
 class FrontendError extends Error {
@@ -84,7 +113,7 @@ class FrontendError extends Error {
 }
 ```
 
-#### Erreur d'API
+### Erreur d'API
 
 ```ts
 class FrontendApiError extends FrontendError {
@@ -113,7 +142,7 @@ enum ApiErrorCode {
 }
 ```
 
-#### Erreur d'usage
+### Erreur d'usage
 
 ```ts
 class UsageError {
@@ -122,7 +151,7 @@ class UsageError {
 }
 ```
 
-#### Gestion des erreurs dans RTK
+### Gestion des erreurs dans RTK
 
 > [!IMPORTANT]  
 > **TOUTES** les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
