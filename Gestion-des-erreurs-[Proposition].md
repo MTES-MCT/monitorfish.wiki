@@ -108,7 +108,9 @@ enum class ErrorCode {
 
 ## Frontend
 
-### Erreur générique
+### Types d'erreur
+
+#### Erreur générique
 
 ```ts
 class FrontendError extends Error {
@@ -121,7 +123,7 @@ class FrontendError extends Error {
 }
 ```
 
-### Erreur d'API
+#### Erreur d'API
 
 ```ts
 class FrontendApiError extends FrontendError {
@@ -150,7 +152,7 @@ enum ApiErrorCode {
 }
 ```
 
-### Erreur d'usage
+#### Erreur d'usage
 
 ```ts
 class UsageError {
@@ -159,7 +161,63 @@ class UsageError {
 }
 ```
 
-### Personnalisation des erreurs RTK
+### Affichage des erreurs
+
+> [!NOTE]  
+> La proposition ici est de gérer les erreurs en vanilla JS pour pouvoir créer des fonctions de catch
+> qui puissent être appelés de n'importe où.
+
+```ts
+class NotificationEvent {
+  /** Should the error be displayed as a modal or as a toast? */
+  public isModalError: boolean
+  /** Should the error be displayed in the side-window? */
+  public isSideWindow: boolean
+  public type: 'error' | 'info' | 'success' | 'warning'
+}
+
+// TODO La mettre dans la classe `FrontendError` en static ?
+function handleErrorIfAny(
+  error: any,
+  isSideWindowError: boolean = false
+) {
+  if (!error) {
+    return
+  }
+
+  if (error.userMessage) {
+    const isModalError = error instanceof UsageError
+
+    window.document.dispatchEvent(new NotificationEvent(error.userMessage, 'error', isModalError, isSideWindowError))
+
+    return
+  }
+
+  if (error instanceof FrontendError) {
+    // TODO Définir quoi faire ici
+
+    return
+  }
+
+  // TODO Définir quoi faire ici.
+  // throw new FrontendError('An unexpected error happened.', err)
+}
+
+// Utilisation
+const { data, error } = useGetMyEntityQuery()
+handleErrorIfAny(error)
+
+
+try {
+  const response = await dispatch(commentsApi.endpoints.myEndpoint.initiate(params)).unwrap()
+} catch(err) {
+  handleErrorIfAny(err)
+}
+```
+
+### RTK
+
+#### Personnalisation des erreurs RTK
 
 ```ts
 type RTKBaseQueryArgs =
@@ -195,7 +253,7 @@ export const myApi = createApi({
 })
 ```
 
-### Requêtes RTK
+#### Requêtes RTK
 
 > [!IMPORTANT]  
 > **TOUTES** les fonctions d'endpoint doivent renvoyer soit une `FrontendApiError` soit une `UsageError`.
@@ -243,3 +301,6 @@ export const monitorenvControlUnitResourceApi = monitorenvApi.injectEndpoints({
   })
 })
 ```
+
+#### Gestion des erreurs RTK
+
