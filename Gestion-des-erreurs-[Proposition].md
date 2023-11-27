@@ -21,10 +21,11 @@ Erreurs qui ne sont pas des erreurs de code mais représentent des actions impos
 
 # Types d'erreurs
 
-|          | `Inattendues & Non Gérées` | `Inattendues & Gérées` | `Attendues & Gérées` |
-| -------- | -------------------------- | ---------------------- | -------------------- |
-| Backend  |                            |                        |                      |
-| Frontend |                            |                        |                      |
+|          | `Inattendues & Non Gérées` | `Inattendues & Gérées` | `Attendues & Gérées`   |
+| -------- | -------------------------- | ---------------------- | ---------------------- |
+| Backend  |                            | - `BackendApiError`    | - `BackendUsageError`  |
+| Frontend |                            | - `FrontendApiError`   | - `FrontendUsageError` |
+|          |                            | - `FrontendError`      |                        |
 
 # Proposition de conventions
 
