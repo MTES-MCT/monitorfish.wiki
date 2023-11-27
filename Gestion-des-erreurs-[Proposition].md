@@ -24,8 +24,45 @@ Erreurs qui ne sont pas des erreurs de code mais représentent des actions impos
 |          | `Inattendues & Non Gérées` | `Inattendues & Gérées` | `Attendues & Gérées`   |
 | -------- | -------------------------- | ---------------------- | ---------------------- |
 | Backend  |                            | - `BackendApiError`    | - `BackendUsageError`  |
+| Backend  |                            | - `BackendError`       |                        |
 | Frontend |                            | - `FrontendApiError`   | - `FrontendUsageError` |
 |          |                            | - `FrontendError`      |                        |
+
+
+# Codes d'erreurs
+
+## `BackendApiError`
+
+HTTP Status Code en suivant les conventions. Tout sauf `400` et `5XX`.
+
+- `401` : Données d'authentification manquantes ou mal formatées.
+- `403` : Données d'authentification comprise mais interdiction d'accès à la ressource.
+- `404` : Entité, enfant ou parent non trouvé.
+- `422` : Paramètre manquant ou mauvais format de paramètre. Propriété manquante ou mauvais format de propriété. Mauvais format de corps.
+
+**Example :**
+
+```json
+{
+  "type": "BackendApiError",
+  "code": "404"
+}
+```
+
+## `BackendUsageError` & `FrontendUsageError`
+
+- `CHILD_ALREADY_ATTACHED` : Tentative de ré-attachement d'un enfant à une entité qui a déjà cet enfant.
+- `FOREIGN_KEY_CONSTRAINT` : Tentative de suppression d'une entité liée à d'autres entités.
+- `UNARCHIVED_CHILD` : Tentative d'archivage d'une entité dont les enfants ne sont pas tous archivés.
+
+**Example :**
+
+```json
+{
+  "type": "BackendUsageError",
+  "code": "CHILD_ALREADY_ATTACHED"
+}
+```
 
 # Proposition de conventions
 
