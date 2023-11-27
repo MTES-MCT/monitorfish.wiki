@@ -13,7 +13,7 @@ Erreurs internes ou provenant d'une librairie dont on gère le cas en la transfo
 
 ## ~~Erreurs `Attendues & Non Gérées`~~
 
-Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, elles tomberont dans le cas **Erreurs inattendues et non gérées** qu'il faudra alors corriger pour qu'elles deviennent des **Erreurs attendues et gérées** .
+Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, c'est qu'elles sont forcément `Inattendues & Non Gérées`. Il faut alors en corriger la gestion pour qu'elles deviennent `Attendues & Gérées`.
 
 ## Erreurs `Attendues & Gérées`
 
