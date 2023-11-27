@@ -1,23 +1,30 @@
 # Cas d'erreurs
 
-## Erreurs inattendues et non gérées
+## Erreurs `Inattendues & Non Gérées`
 
 Erreur internes ou provenant d'une librairie dont on ne gère pas le cas :
 - soit parce qu'on ne l'attrape pas,
 - soit parce qu'on l'attrape mais de manière générique,
 - soit parce qu'on l'attrape de manière ciblée mais ne la transformons pas.
 
-## Erreurs inattendues et gérées
+## Erreurs `Inattendues & Gérées`
 
 Erreurs internes ou provenant d'une librairie dont on gère le cas en la transformant en une erreur typée et manipulée.
 
-## ~~Erreurs attendues et non gérées~~
+## ~~Erreurs `Attendues & Non Gérées`~~
 
 Il ne devrait pas exister d'erreurs attendues et non gérées. S'il y en a, elles tomberont dans le cas **Erreurs inattendues et non gérées** qu'il faudra alors corriger pour qu'elles deviennent des **Erreurs attendues et gérées** .
 
-## Erreurs attendues et gérées
+## Erreurs `Attendues & Gérées`
 
 Erreurs qui ne sont pas des erreurs de code mais représentent des actions impossibles (ex: tentative de suppression d'une entité liée à une autre et protégée par une clé étrangère).
+
+# Types d'erreurs
+
+|          | `Inattendues & Non Gérées` | `Inattendues & Gérées` | `Attendues & Gérées` |
+| -------- | -------------------------- | ---------------------- | -------------------- |
+| Backend  |                            |                        |                      |
+| Frontend |                            |                        |                      |
 
 # Proposition de conventions
 
