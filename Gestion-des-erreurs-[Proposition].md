@@ -31,9 +31,23 @@ Erreurs qui ne sont pas des erreurs de code mais représentent des actions impos
 
 # Codes d'erreurs
 
+## `BackendError`
+
+`500` HTTP Status Code.
+
+```json
+{
+  "type": "BackendError",
+  "code": "500"
+}
+```
+
 ## `BackendApiError`
 
-HTTP Status Code en suivant les conventions. Tout sauf `400` et `5XX`.
+`4XX` HTTP Status Code en suivant les conventions.
+
+> [!IMPORTANT]  
+> Tout sauf `400` et `5XX`.
 
 - `401` : Données d'authentification manquantes ou mal formatées.
 - `403` : Données d'authentification comprise mais interdiction d'accès à la ressource.
