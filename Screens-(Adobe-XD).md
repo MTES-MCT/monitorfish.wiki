@@ -6,6 +6,7 @@
 - Beacon malfunctions : https://xd.adobe.com/view/86c9b418-202b-43b7-b13f-403532f501d9-d39a/
 - Missions and controls : https://xd.adobe.com/view/0eacf501-00f4-496b-bf08-4e9ca7985909-5bff/
 - Backoffice (for regulatory areas) : https://xd.adobe.com/view/b1ea0a09-9296-419d-84cb-f72afc2931eb-e4b9/
+- Missions synchronization : https://xd.adobe.com/view/bcb50441-8561-431e-9ce7-1a78965b60e4-e9e6/
 
 ## MonitorEnv
 - Regulatory aeras and base maps : https://xd.adobe.com/view/9261c7a1-c1d2-4aed-9641-88a3854580c9-c732/
