@@ -1,4 +1,15 @@
-Nous détaillons dans ce document quelques choix techniques suite à la réunion du 23/04/2023. Ce document fait office de [Architecture decision record (ADR)](https://github.com/joelparkerhenderson/architecture-decision-record).
+## Choix techniques suite à la réunion du 22/02/2024.
+
+### Utiliser `lodash` au lieu de `lodash/fp`, car :
+  - On n’utilise pas vraiment `/fp` car nous n'avons aucune utilisation de `flow()` fp
+  - On n’inverse pas les params dans tous nos utils `monitor-ui` & utils internes
+
+De ce fait, il vaut mieux rester sur `lodash`, mais :
+  - On utilise `map` pour les listes avec du lodash qui retourne une fonction pure (et pas de `_.chain()`)
+  - Si on doit chaîner sans listes, on prévilégie des variables intermédiaires 
+
+
+## Choix techniques suite à la réunion du 23/04/2023.
 
 - Nommage :
 > - On nomme en language métier si c’est un composant “smart”  
