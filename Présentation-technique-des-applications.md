@@ -54,7 +54,7 @@
 
 - Fichiers de config ? (opinion perso : tout dans un `config/` au même niveau que `domain/` et `infrastructure/`).
 - Mélange de différents types de nommage : parfois suffixes, parfois prefixes.
-- Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces.
+- Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain sont en réalité des interfaces pour les repository domain Jpa* et les `infrastructure/repositories/interfaces` sont en réalité les query DB.
 - Versioning via de sous-dossier, des suffixes, des sur-dossiers ?
 - Acronymes all cap ou camel-cased ?
 - Remise en question des dossiers `inputs/` et `outputs/` dans le dossier `adapters` => pourquoi pas directement dans adapters ?
