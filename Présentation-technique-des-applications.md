@@ -8,14 +8,19 @@
 ├── domain
 │   ├── entities
 │   │   └── foo
-│   │       └── Foo(Entity).kt
+│   │       └── Foo.kt
 │   ├── exceptions
 │   │       └── FooException.kt
 │   ├── filters
 │   │       └── FooFilter.kt
 │   ├── mappers
 │   ├── repositories
+│   │   └── (I)FooRepository
 │   └── use_cases
+│       └── foo
+│           ├── dtos
+│           │   └── FooDTO.kt
+│           └── CreateOrUpdateFoo.kt
 ├── infrastructure
 │   ├── api
 │   │   ├── adapters
@@ -47,11 +52,10 @@
 
 #### Questions
 
-- Fichiers de config ? (opinion perso : tout dans `config/` au même niveau que `domain/` et `infrastructure/`)
-- Versionnage ?
+- Fichiers de config ? (opinion perso : tout dans un `config/` au même niveau que `domain/` et `infrastructure/`).
+- Mélange de différents types de nommage : parfois suffixes, parfois prefixes.
+- Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces.
+- Versioning via de sous-dossier, des suffixes, des sur-dossiers ?
 - Acronymes all cap ou camel-cased ?
 - Remise en question des dossiers `inputs/` et `outputs/` dans le dossier `adapters` => pourquoi pas directement dans adapters ?
-- Suffixe des entité (opinion perso : pas de suffixe)
-- Proposition:
-  - `interfaces/(I)DBFooRepository` => `interfaces/FooRepositoryInterface`
-  - `interfaces/(I)DBFooRepository` => `interfaces/FooRepositoryInterface`
+- Suffixe des entités (opinion perso : pas de suffixe).
