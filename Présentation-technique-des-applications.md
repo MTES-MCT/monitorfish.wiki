@@ -50,6 +50,9 @@
 └── utils
 ```
 
+_Générateur d'arbre utilisé : https://www.text-tree-generator.com_
+
+
 #### Questions
 
 - Fichiers de config ? (opinion perso : tout dans un `config/` au même niveau que `domain/` et `infrastructure/`).
@@ -59,7 +62,3 @@
 - Acronymes all cap ou camel-cased ?
 - Remise en question des dossiers `inputs/` et `outputs/` dans le dossier `adapters` => pourquoi pas directement dans adapters ?
 - Suffixe des entités (opinion perso : pas de suffixe).
-
----
-
-Générateur d'arbre utilisé : https://www.text-tree-generator.com
