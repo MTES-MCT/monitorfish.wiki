@@ -77,6 +77,7 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
   - éviter d'avoir à faire le choix de "quand un sur-dossier, quand un sous-dossier ?" ;
   - pour simplifier le codage en évitant d'avoir à ouvrir plusieurs fichiers similaires (`v1/foo/FooController`, `v2/foo/MyController`).
 - Acronymes all cap ou camel-cased : Camel-cased car je trouve ça plus lisible mais c'est peut-être une affaire de goût. => Quoique soit le choix, je suggère qu'on fasse le même choix pour le Frontend.
-- Suffixe des entités : pas de suffixe.
+- Adapters : Supprimer les dossiers intermédiaires `inputs/` et `outputs/` car les suffixes et les sur-dossiers métiers qui les rassemblent me paraissent assez clairs pour en différencier l'usage.
+- Suffixe des entités : Pas de suffixe.
 - Utils / structure : Comme dans le Frontend, au niveau qui correspond à leur utilisation.
 - Utils / fonctions : Comme dans le Frontend, en plusieurs fichiers pour les utils globaux, un seul fichier avec plusieurs méthodes lorsqu'ils sont localisés (pour éviter d'ajouter des sous-dossiers supplémentaires ?).
