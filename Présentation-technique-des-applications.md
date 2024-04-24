@@ -67,9 +67,9 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 
 - Nommage :
   - On suffixe tout par son rôle à l'exception des :
-     - entités
+     - entities
      - use cases
-     - 
+     - utils
   - Singulier à l'exception des dossiers structurels (`entities/`, `utils/`, etc) et des fichiers dédiés à des collections (`GetFoos`). On avait déjà décidé de ça normalement.
 - Config : Tout dans un `config/` au même niveau que `domain/` et `infrastructure/`.
 - Versionning : en suffixant les méthodes des classes (`getAllV1()`, `executeV1()`) pour :
