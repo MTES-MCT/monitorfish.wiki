@@ -160,30 +160,41 @@ Ce qui donnerait :
 
 ### Structure et nommage des fichiers
 
+_À finir de mettre à jour._
+
 ```txt
-├── components/                                   # Components shared between multiple features.
-|   ├── ProjectComponent.tsx
-├── features/
-|   ├── Menu/
-|   |   ├── components/
-|   |   |   ├── MainWindowRightMenu/
-|   |   |   |   ├── index.tsx
-|   |   |   ├── SideWindowMenu/
-|   |   |   |   ├── index.tsx                     # Import `ProjectComponent.tsx`.
-|   └── Vessel/
-|       ├── components/
-|       |   ├── VesselButton.tsx
-|       |   ├── VesselAdministrationTable/
-|       |   |   ├── Row
-|       |   |   |   ├── constants.ts
-|       |   |   |   ├── Label.tsx
-|       |   |   |   ├── index.tsx                 # Import `ProjectComponent.tsx` & `VesselButton.tsx`.
-|       |   |   ├── index.tsx
-|       |   ├── VesselListDialog/
-|       |   |   ├── Item
-|       |   |   |   ├── constants.ts
-|       |   |   |   ├── index.tsx                 # Import `VesselButton.tsx`.
-|       |   |   ├── index.tsx
+├── config
+│   ├── cypress.config.ts
+│   └── jest.config.ts
+├── public
+└── src
+    ├── components # Components shared between multiple features.
+    │   └── ProjectComponent.tsx
+    ├── constants
+    ├── features/
+    │   ├── Foo
+    │   │   ├── components
+    │   │   │   ├── shared
+    │   │   │   │   └── Title.tsx
+    │   │   │   ├── FooCard.tsx
+    │   │   │   └── FooList
+    │   │   │       ├── constants.ts
+    │   │   │       ├── index.tsx
+    │   │   │       ├── Row.tsx
+    │   │   │       ├── types.ts
+    │   │   │       └── utils.ts
+    │   │   ├── api.ts
+    │   │   ├── Foo.types.ts
+    │   │   ├── slice.ts
+    │   │   └── utils.ts
+    │   ├── BackOffice
+    │   ├── MainWindow
+    │   └── SideWindow
+    ├── hooks
+    ├── libs
+    ├── store
+    │   └── reducers.ts
+    └── utils
 ```
 
 _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
