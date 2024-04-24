@@ -103,3 +103,56 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
   - Dans la mesure du possible, les exceptions qui proviennent de l'infrastructure avant de passer par le domain, normalement dans un use case, devraient être converties en une domain exception. Ce qui permet de conserver les exceptions infrastructure séparées de exception domain.
   - `ControllersExceptionHandler` ne gère nominativement que les exceptions domain.
    - Pour les exceptions infrastructure qui remontent jusqu'au `ControllersExceptionHandler`, cela signifie qu'elles sont non-gérées/non-transformées et sont donc des erreurs internes => 5xx. `ControllersExceptionHandler` les gère via un "catch all".
+
+Ce qui donnerait :
+
+```txt
+├── config # All configs, both for domain & infrastructure.
+│   └── FooConfig.kt
+├── domain
+│   ├── entities
+│   │   ├── foo
+│   │   │   └── Foo.kt
+│   │   └── Utils.kt # Example for entities-dedicated utils, all functions in the same file.
+│   ├── exceptions # Only domain exceptions.
+│   │       └── FooException.kt
+│   ├── filters
+│   │       └── FooFilter.kt
+│   ├── mappers
+│   │       └── FooMapper.kt
+│   ├── repositories
+│   │   └── (FooRepository
+│   └── use_cases
+│       └── foo
+│           ├── dtos
+│           │   └── FooDto.kt
+│           └── CreateOrUpdateFoo.kt # Include methods prefixed by API version if necessary.
+├── infrastructure
+│   ├── api
+│   │   ├── adapters
+│   │   │   ├── bff
+│   │   │   │   └── foo
+│   │   │   │       ├── CreateOrUpdateFooDataInput.kt
+│   │   │   │       └── FooDataOutput.kt
+│   │   │   └── publicapi
+│   │   └── endpoints
+│   │       ├── bff
+│   │       │   ├── FooController,kt
+│   │       │   └── BarController.kt # Include methods prefixed by API version if necessary.
+│   │       ├── publicapi
+│   │       └── ControllersExceptionHandler.kt # Handle domain exceptions, catch-all infra exceptions.
+│   ├── config
+│   │   └── FooConfig.kt
+│   ├── database
+│   │   ├── models
+│   │   │   └── FooModel.kt
+│   │   ├── queries
+│   │   │   └── FooQueryRepository.kt
+│   │   └── repositories
+│   │       └── JpaFooRepository.kt
+│   ├── exceptions # Only infrastructure exceptions.
+│   │       └── FooException.kt
+│   └── monitorenv/monitorfish/rapportnav
+└── utils # Global utils, one file per function.
+    └── GlobalFooer.kt
+```
