@@ -141,8 +141,6 @@ Ce qui donnerait :
 │   │       │   └── BarController.kt # Include methods suffixed by API version if necessary.
 │   │       ├── publicapi
 │   │       └── ControllersExceptionHandler.kt # Handle domain exceptions, catch-all infra exceptions.
-│   ├── config
-│   │   └── FooConfig.kt
 │   ├── database
 │   │   ├── models
 │   │   │   └── FooModel.kt
