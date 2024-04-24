@@ -60,7 +60,10 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 - [ ] Mélange de différents types de nommage : parfois suffixes, parfois prefixes.
 - [ ] Config : on ne pourrait pas avoir un dossier "global" config plutôt ? C'est un peu hors clean-archi non ?
 - [ ] Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain définissent les repository infrastructure et les `infrastructure/repositories/interfaces` représentent les query DB.
-- [ ] Versioning via de sous-dossier, des suffixes, des sur-dossiers, ou internes en suffixant les noms des méthodes ?
+- [ ] Versioning : via de sous-dossier, des suffixes, des sur-dossiers, ou internes en suffixant les noms des méthodes ?
+  - Controllers
+  - Data inputs/outputs
+  - Use cases
 - [ ] Acronymes all cap ou camel-cased ?
 - [ ] Remise en question des dossiers `inputs/` et `outputs/` dans le `adapters/` => pourquoi ce dossier intermédiaire ?
 - [ ] Suffixe des entités ?
