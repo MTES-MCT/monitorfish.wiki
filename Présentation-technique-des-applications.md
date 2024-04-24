@@ -62,7 +62,7 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 - [ ] Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain définissent les repository infrastructure et les `infrastructure/repositories/interfaces` représentent les query DB.
 - [ ] Versioning via de sous-dossier, des suffixes, des sur-dossiers, ou internes en suffixant les noms des méthodes ?
 - [ ] Acronymes all cap ou camel-cased ?
-- [ ] Remise en question des dossiers `inputs/` et `outputs/` dans le dossier `adapters` => pourquoi ce dossier intermédiaire ?
+- [ ] Remise en question des dossiers `inputs/` et `outputs/` dans le `adapters/` => pourquoi ce dossier intermédiaire ?
 - [ ] Suffixe des entités ?
 - [ ] Utils / structure : par sous-dossier relatif, globaux ou les deux selon qu'ils soient globaux ou dédiés ?
 - [ ] Utils / fonctions : rassemblés sous la même classe en plusieurs méthodes ou séparés en un fichier par fonction ?
