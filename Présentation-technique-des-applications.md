@@ -37,7 +37,8 @@
 │   │       ├── bff
 │   │       │   ├── FooController,kt
 │   │       │   └── BarControllerV[0-9].kt
-│   │       └── publicapi
+│   │       ├── publicapi
+│   │       └── ControllersExceptionHandler.kt
 │   ├── config
 │   │   └── FooConfig.kt
 │   ├── database
@@ -100,4 +101,5 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 - Utils / fonctions : Comme dans le Frontend, en plusieurs fichiers pour les utils globaux, un seul fichier avec plusieurs méthodes lorsqu'ils sont localisés (pour éviter d'ajouter des sous-dossiers supplémentaires ?).
 - Exceptions :
   - Dans la mesure du possible, les exceptions qui proviennent de l'infrastructure avant de passer par le domain, normalement dans un use case, devraient être converties en une domain exception. Ce qui permet de conserver les exceptions infrastructure séparées de exception domain.
-  - Le global exception handler controller ne gère nominativement que les exceptions domain. Pour les exceptions infrastructure non-gérée/transformées c'est un "catch-all" => erreurs internes => 5xx.
+  - `ControllersExceptionHandler` ne gère nominativement que les exceptions domain.
+   - Pour les exceptions infrastructure qui remontent jusqu'au `ControllersExceptionHandler`, cela signifie qu'elles sont non-gérées/non-transformées et sont donc des erreurs internes => 5xx. `ControllersExceptionHandler` les gère via un "catch all".
