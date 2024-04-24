@@ -57,6 +57,7 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 #### Questions
 
 - Mélange de différents types de nommage : parfois suffixes, parfois prefixes.
+- Config : on ne pourrait pas avoir un dossier "global" config plutôt ? C'est un peu hors clean-archi selon moi.
 - Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain définissent les repository infrastructure et les `infrastructure/repositories/interfaces` représentent les query DB.
 - Versioning via de sous-dossier, des suffixes, des sur-dossiers, ou internes en suffixant les noms des méthodes ?
 - Acronymes all cap ou camel-cased ?
