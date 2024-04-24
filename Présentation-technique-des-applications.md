@@ -17,7 +17,6 @@
 │   │       └── FooMapper.kt
 │   ├── repositories
 │   │   └── (I)FooRepository
-│   ├── Utils.kt
 │   └── use_cases
 │       └── foo
 │           ├── dtos
@@ -48,8 +47,7 @@
 │   │       ├── interfaces
 │   │       │       └── (I)DBFooRepository.kt
 │   │       └── JpaFooRepository.kt
-│   ├── monitorenv/monitorfish/rapportnav
-│   └── Utils.kt
+│   └── monitorenv/monitorfish/rapportnav
 └── utils
     └── GlobalFooer.kt
 ```
