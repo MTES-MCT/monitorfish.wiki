@@ -3,12 +3,12 @@
 ### Structure et nommage des fichiers
 
 ```txt
-├── config
-│   └── FooConfig.kt
 ├── domain
+│   ├── config
+│   │   └── FooConfig.kt
 │   ├── entities
 │   │   └── foo
-│   │       └── Foo.kt
+│   │       └── Foo(Entity).kt
 │   ├── exceptions
 │   │       └── FooException.kt
 │   ├── filters
@@ -38,8 +38,8 @@
 │   │       │   ├── FooController,kt
 │   │       │   └── BarControllerV[0-9].kt
 │   │       └── publicapi
-│   │           ├── FooController.kt
-│   │           └── BarControllerV[0-9].kt
+│   ├── config
+│   │   └── FooConfig.kt
 │   ├── database
 │   │   ├── models
 │   │   │   └── FooModel.kt
@@ -71,6 +71,8 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 - Nommage :
   - On suffixe tous les fichiers par leur rôle à l'exception des :
      - entities
+     - enums
+     - types
      - use cases
      - utils
   - Singulier à l'exception des dossiers structurels (`entities/`, `utils/`, etc) et des fichiers dédiés à des collections (`GetFoos`). On avait déjà décidé de ça normalement.
