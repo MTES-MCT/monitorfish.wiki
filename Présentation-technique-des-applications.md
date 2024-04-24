@@ -3,8 +3,8 @@
 ### Structure et nommage des fichiers
 
 ```txt
-/
 ├── config
+│   └── FooConfig.kt
 ├── domain
 │   ├── entities
 │   │   └── foo
@@ -14,8 +14,10 @@
 │   ├── filters
 │   │       └── FooFilter.kt
 │   ├── mappers
+│   │       └── FooMapper.kt
 │   ├── repositories
 │   │   └── (I)FooRepository
+│   ├── Utils.kt
 │   └── use_cases
 │       └── foo
 │           ├── dtos
@@ -46,8 +48,10 @@
 │   │       ├── interfaces
 │   │       │       └── (I)DBFooRepository.kt
 │   │       └── JpaFooRepository.kt
-│   └── monitorenv/monitorfish/rapportnav
+│   ├── monitorenv/monitorfish/rapportnav
+│   └── Utils.kt
 └── utils
+    └── GlobalFooer.kt
 ```
 
 _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
@@ -55,7 +59,7 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 #### Questions
 
 - Mélange de différents types de nommage : parfois suffixes, parfois prefixes.
-- Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain sont en réalité des interfaces pour les repository infrastructure et les `infrastructure/repositories/interfaces` sont en réalité les query DB.
+- Confusion dans le nommage des repository domain et des repository infrastructure, même chose pour les interfaces. Les repository domain définissent les repository infrastructure et les `infrastructure/repositories/interfaces` représentent les query DB.
 - Versioning via de sous-dossier, des suffixes, des sur-dossiers, ou internes en suffixant les noms des méthodes ?
 - Acronymes all cap ou camel-cased ?
 - Remise en question des dossiers `inputs/` et `outputs/` dans le dossier `adapters` => pourquoi pas directement dans adapters ?
@@ -66,11 +70,22 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 #### Suggestions
 
 - Nommage :
-  - On suffixe tout par son rôle à l'exception des :
+  - On suffixe tous les fichiers par leur rôle à l'exception des :
      - entities
      - use cases
      - utils
   - Singulier à l'exception des dossiers structurels (`entities/`, `utils/`, etc) et des fichiers dédiés à des collections (`GetFoos`). On avait déjà décidé de ça normalement.
+- Confusion repo/interface, proposition de structure/nommage :
+  ```txt
+  /domain
+    /repositories
+       /FooRepository.kt
+  /infrastructure
+    /queries
+      /FooQueryRepository.kt
+    /repositories
+      /JpaFooRepository.kt
+  ```
 - Config : Tout dans un `config/` au même niveau que `domain/` et `infrastructure/`.
 - Versionning : en suffixant les méthodes des classes (`getAllV1()`, `executeV1()`) pour :
   - éviter de complexifier encore un peu plus la structure des dossiers ;
