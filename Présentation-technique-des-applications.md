@@ -50,8 +50,7 @@
 └── utils
 ```
 
-_Générateur d'arbre utilisé : https://www.text-tree-generator.com_
-
+_Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 
 #### Questions
 
