@@ -126,7 +126,7 @@ Ce qui donnerait :
 │       └── foo
 │           ├── dtos
 │           │   └── FooDto.kt
-│           └── CreateOrUpdateFoo.kt # Include methods prefixed by API version if necessary.
+│           └── CreateOrUpdateFoo.kt # Include methods suffixed by API version if necessary.
 ├── infrastructure
 │   ├── api
 │   │   ├── adapters
@@ -138,7 +138,7 @@ Ce qui donnerait :
 │   │   └── endpoints
 │   │       ├── bff
 │   │       │   ├── FooController,kt
-│   │       │   └── BarController.kt # Include methods prefixed by API version if necessary.
+│   │       │   └── BarController.kt # Include methods suffixed by API version if necessary.
 │   │       ├── publicapi
 │   │       └── ControllersExceptionHandler.kt # Handle domain exceptions, catch-all infra exceptions.
 │   ├── config
