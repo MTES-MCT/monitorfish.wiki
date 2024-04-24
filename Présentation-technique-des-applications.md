@@ -100,4 +100,4 @@ _Générateur d'arbre utilisé : https://www.text-tree-generator.com._
 - Utils / fonctions : Comme dans le Frontend, en plusieurs fichiers pour les utils globaux, un seul fichier avec plusieurs méthodes lorsqu'ils sont localisés (pour éviter d'ajouter des sous-dossiers supplémentaires ?).
 - Exceptions :
   - Dans la mesure du possible, les exceptions qui proviennent de l'infrastructure avant de passer par le domain, normalement dans un use case, devraient être converties en une domain exception. Ce qui permet de conserver les exceptions infrastructure séparées de exception domain.
-  - Le global exception handler controller gérerait nominativement que les exceptions domain et via un "catch-all" les exceptions infrastructure non-gérée/transformée comme des erreurs internes 5xx.
+  - Le global exception handler controller ne gère nominativement que les exceptions domain. Pour les exceptions infrastructure non-gérée/transformées c'est un "catch-all" => erreurs internes => 5xx.
