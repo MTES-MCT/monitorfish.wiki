@@ -185,3 +185,5 @@ Ce qui donnerait :
 |       |   |   |   ├── index.tsx                 # Import `VesselButton.tsx`.
 |       |   |   ├── index.tsx
 ```
+
+_Générateur d'arbre utilisé : https://www.text-tree-generator.com._
