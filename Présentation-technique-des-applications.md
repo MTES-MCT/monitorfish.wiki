@@ -155,3 +155,33 @@ Ce qui donnerait :
 └── utils # Global utils, one file per function.
     └── GlobalFooer.kt
 ```
+
+## Frontend
+
+### Structure et nommage des fichiers
+
+```txt
+├── components/                                   # Components shared between multiple features.
+|   ├── ProjectComponent.tsx
+├── features/
+|   ├── Menu/
+|   |   ├── components/
+|   |   |   ├── MainWindowRightMenu/
+|   |   |   |   ├── index.tsx
+|   |   |   ├── SideWindowMenu/
+|   |   |   |   ├── index.tsx                     # Import `ProjectComponent.tsx`.
+|   └── Vessel/
+|       ├── components/
+|       |   ├── VesselButton.tsx
+|       |   ├── VesselAdministrationTable/
+|       |   |   ├── Row
+|       |   |   |   ├── constants.ts
+|       |   |   |   ├── Label.tsx
+|       |   |   |   ├── index.tsx                 # Import `ProjectComponent.tsx` & `VesselButton.tsx`.
+|       |   |   ├── index.tsx
+|       |   ├── VesselListDialog/
+|       |   |   ├── Item
+|       |   |   |   ├── constants.ts
+|       |   |   |   ├── index.tsx                 # Import `VesselButton.tsx`.
+|       |   |   ├── index.tsx
+```
