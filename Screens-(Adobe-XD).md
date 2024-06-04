@@ -1,10 +1,10 @@
 ## MonitorFish
 - Vessel sidebar : 
   - Sum up tab : https://xd.adobe.com/view/77134e59-1c03-4c83-afbf-ffec3081c784-2240/
-  - Identity tab
+  - Identity tab : https://xd.adobe.com/view/88550539-3e7b-4c80-9d37-a6c8ddc2e0c2-dd06/
   - Fishing tab : https://xd.adobe.com/view/00caf47d-fabc-4ade-9849-cddf93012cd9-5599/
   - Reportings tab : https://xd.adobe.com/view/b31dea96-3e28-44f4-912c-32424d831d7c-e64e/
-  - Controls tab : 
+  - Controls tab : https://xd.adobe.com/view/415a5b72-b2a2-4dcb-8d51-36b7af809d90-1409/
   - VMS/JPE tab : https://xd.adobe.com/view/7c90c1f1-a579-456c-9e52-9ad717f2c703-29c3/
 - Regulatory aeras and base maps : https://xd.adobe.com/view/9261c7a1-c1d2-4aed-9641-88a3854580c9-c732/
 - Map tools : https://xd.adobe.com/view/64f60826-e259-414d-a9c1-0dedddd742e8-31a5/
