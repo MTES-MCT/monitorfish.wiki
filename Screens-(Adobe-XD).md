@@ -20,6 +20,7 @@
 - Missions and controls : https://xd.adobe.com/view/c72c4b9f-8704-453c-9e85-c5a61bce1e6e-927f/
 - Missions synchronization : https://xd.adobe.com/view/06d04fac-8722-43f0-b5d5-90601b20697e-5383/
 - Signalements : https://xd.adobe.com/view/eabe87d5-464f-4ff2-b804-04a365edc03b-bfed/
+- Signalements adjustements : https://xd.adobe.com/view/42c242b4-5b89-4627-b666-50e2c31aa4ca-1791/
 
 ## MonitorFish & Env
 - Control units (bases and contacts) : https://xd.adobe.com/view/e419eaed-c054-4382-b1bb-fdf429fddeb9-b14a/
