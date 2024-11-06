@@ -36,7 +36,6 @@
 
 - Sanitization des données : Évitez les vulnérabilités XSS en "nettoyant" toutes les données affichées dans le frontend qui proviennent de l’utilisateur.
 - Utilisation de Content Security Policy (CSP) : Définissez une politique CSP pour restreindre les sources de scripts et protéger contre les attaques XSS.
-- Protection contre les attaques CSRF : Assurez-vous que toutes les requêtes sensibles de l’API sont protégées par des tokens CSRF et vérifiez-les sur le serveur.
 
 ## 8. Mises à jour et Surveillance
 
