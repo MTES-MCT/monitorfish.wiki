@@ -14,6 +14,7 @@
 - Backoffice (for regulatory areas) : https://xd.adobe.com/view/b1ea0a09-9296-419d-84cb-f72afc2931eb-e4b9/
 - Missions synchronization : https://xd.adobe.com/view/bcb50441-8561-431e-9ce7-1a78965b60e4-e9e6/
 - Prior notifications : https://xd.adobe.com/view/e5dc3e34-ae1f-4a6d-be9a-5d2a70e54eff-b08f/
+- Vessel groups : https://xd.adobe.com/view/e1fbd55f-bf30-4f32-9da0-48deeb645f87-b4a8/
 
 ## MonitorEnv
 - Regulatory aeras and base maps : https://xd.adobe.com/view/9261c7a1-c1d2-4aed-9641-88a3854580c9-c732/
