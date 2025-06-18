@@ -8,7 +8,7 @@ Pour setup le VPN il faut :
 
 Quelques commandes :
 
-- Lancer le VPN
+Lancer le VPN
 ```
 sudo systemctl restart strongswan 
 sudo swanctl --load-creds
