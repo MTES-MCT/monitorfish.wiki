@@ -5,7 +5,7 @@ Suite à un reboot de la VM, il faut relancer les différents services dockers.
 > Normalement, les services dockers se lancent tout seul suite à un reboot:
 > 
 > eig-monitorfish:~# docker ps
-> CONTAINER ID   IMAGE                                                                                   COMMAND                  CREATED          STATUS                  PORTS                                                                              NAMES
+> CONTAINER ID   IMAGE                                                                                   COMMAND                  CREATED       > STATUS                  PORTS                                                                              NAMES
 > 94a1b10bff1c   docker.pkg.github.com/mtes-mct/monitorfish/monitorfish-app:vXXX                         "/home/monitorfish/e…"   16 hours ago     Up 16 hours (healthy)   0.0.0.0:5000-5001->5000-5001/tcp, 0.0.0.0:8000->8000/tcp, 0.0.0.0:8880->8880/tcp   monitorfish_backend
 > 9c7656c89763   kartoza/geoserver:2.18.0                                                                "/bin/sh /scripts/en…"   2 months ago     Up 17 hours (healthy)   8443/tcp, 0.0.0.0:8001->8080/tcp                                                   monitorfish_geoserver
 > 5d411e2535dc   nexus.dsi.damgm.i2:5000/portainer/agent:2.17.0                                          "./agent"                5 months ago     Up 17 hours             0.0.0.0:9001->9001/tcp                                                             portainer_agent
