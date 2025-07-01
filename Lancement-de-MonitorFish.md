@@ -11,7 +11,6 @@ CONTAINER ID   IMAGE                                                            
 9c7656c89763   kartoza/geoserver:2.18.0                                                                "/bin/sh /scripts/en…"   2 months ago     Up 17 hours (healthy)   8443/tcp, 0.0.0.0:8001->8080/tcp                                                   monitorfish_geoserver
 5d411e2535dc   nexus.dsi.damgm.i2:5000/portainer/agent:2.17.0                                          "./agent"                5 months ago     Up 17 hours             0.0.0.0:9001->9001/tcp                                                             portainer_agent
 30de34ec8a10   ghcr.io/mtes-mct/monitorfish/monitorfish-database:bookworm-pg16-ts2.14.2-postgis3.4.2   "docker-entrypoint.s…"   6 months ago     Up 17 hours             0.0.0.0:5432->5432/tcp
-
 ```
 
 Si ce n'est pas le cas :
