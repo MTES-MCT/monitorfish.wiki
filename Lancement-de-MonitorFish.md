@@ -14,6 +14,7 @@ CONTAINER ID   IMAGE                                                            
 
 ```
 
+Si ce n'est pas le cas :
 
 1. Se connecter en tant que `dp_monit` : `su - dp_monit`
 2. Charger le fichier de configuration: `source ~/.monitorfish`
