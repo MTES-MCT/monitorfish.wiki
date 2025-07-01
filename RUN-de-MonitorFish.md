@@ -1,6 +1,8 @@
 Suite à un reboot de la VM, il faut relancer les différents services dockers.
 
-## 1. L'application monitorFish
+## Lancement
+
+### 1. L'application monitorFish
 
 > Normalement, les services dockers se lancent tout seul suite à un reboot:
 
@@ -20,11 +22,35 @@ Si ce n'est pas le cas :
 3. Aller dans le repo git `cd /home/dp_monit/monitorfish`
 4. Démarrer l'application: `make restart-remote-app`
 
+Cette commande récupère la dernière image de l'application disponible pour le tag défini et met à jour le conteneur si il était déjà lancé.
 
-## 2. Le service `geoserver`:
+### 2. Le service `geoserver`:
 
 De même, vérifier si le service `geoserver` est lancé avec `docker ps`.
 
 Si ce n'est pas le cas :
 1. `cd /home/dp_monit/monitorfish/infra/remote`
 2. `docker compose up -d geoserver`
+
+## Monitoring de l'application
+
+
+#### Logs
+On peut suivre les logs de l'application avec `docker logs -f monitorfish_backend`.
+`monitorfish_backend` est le nom du backend MonitorFish et `monitorfish_database` est le nom du la base de donnée, on peut le vérifier avec `docker ps`.
+
+##### Quelques commandes utiles:
+- Voir les logs: `docker logs monitorfish_backend`
+- Voir les nouveaux logs: `docker logs -f monitorfish_backend`
+- Voir CPU and mémoire: `docker stats`
+- Voir CPU and mémoire pour un conteneur: `docker stats monitorfish_backend`
+- Voir les process d'un conteneur: `docker top monitorfish_backend`
+- Voir les évènements docker: `docker events`
+- Voir le stockage docker: `docker system df`
+
+Aujourd'hui, les logs sont écrits dans un ficher json, mais on peut également les envoyer dans un `journald` ou autre ([voir documentation ici](https://docs.docker.com/config/containers/logging/configure/#supported-logging-drivers)). Pour connaître la localisation du fichier de log:
+```
+$> docker inspect monitorfish_backend | grep log
+"LogPath": "/var/lib/docker/containers/374abacf2889d6a0a58f9930882aa811db81da40ef7520c861e9d8b1e285943f/374abacf2889d6a0a58f9930882aa811db81da40ef7520c861e9d8b1e285943f-json.log",
+```
+
