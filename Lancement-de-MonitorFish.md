@@ -3,10 +3,9 @@ Suite à un reboot de la VM, il faut relancer les différents services dockers.
 ## 1. L'application monitorFish
 
 > Normalement, les services dockers se lancent tout seul suite à un reboot:
-> 
-> eig-monitorfish:~# docker ps
 
-> ```
+```
+> eig-monitorfish:~# docker ps
 CONTAINER ID   IMAGE                                                                                   COMMAND                  CREATED          STATUS                  PORTS                                                                              NAMES
 94a1b10bff1c   docker.pkg.github.com/mtes-mct/monitorfish/monitorfish-app:vXXX                         "/home/monitorfish/e…"   16 hours ago     Up 16 hours (healthy)   0.0.0.0:5000-5001->5000-5001/tcp, 0.0.0.0:8000->8000/tcp, 0.0.0.0:8880->8880/tcp   monitorfish_backend
 9c7656c89763   kartoza/geoserver:2.18.0                                                                "/bin/sh /scripts/en…"   2 months ago     Up 17 hours (healthy)   8443/tcp, 0.0.0.0:8001->8080/tcp                                                   monitorfish_geoserver
@@ -14,7 +13,7 @@ CONTAINER ID   IMAGE                                                            
 30de34ec8a10   ghcr.io/mtes-mct/monitorfish/monitorfish-database:bookworm-pg16-ts2.14.2-postgis3.4.2   "docker-entrypoint.s…"   6 months ago     Up 17 hours             0.0.0.0:5432->5432/tcp
 
 ```
-> 
+
 
 1. Se connecter en tant que `dp_monit` : `su - dp_monit`
 2. Charger le fichier de configuration: `source ~/.monitorfish`
