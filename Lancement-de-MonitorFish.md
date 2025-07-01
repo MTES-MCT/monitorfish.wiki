@@ -23,5 +23,9 @@ Si ce n'est pas le cas :
 
 
 ## 2. Le service `geoserver`:
+
+De même, vérifier si le service `geoserver` est lancé avec `docker ps`.
+
+Si ce n'est pas le cas :
 1. `cd /home/dp_monit/monitorfish/infra/remote`
 2. `docker compose up -d geoserver`
